@@ -1,0 +1,70 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+<div class="module" style="margin-bottom: 20px;">
+    <h2>Resumo Financeiro</h2>
+    <p><strong>Entradas:</strong> R$ {{ entradas }}</p>
+    <p><strong>Saídas:</strong> R$ {{ saidas }}</p>
+    <p><strong>Lucro Líquido:</strong> R$ {{ lucro }}</p>
+    <p><strong>Caixa Escola (30%):</strong> R$ {{ caixa_escola }}</p>
+</div>
+
+<div class="module" style="margin-bottom: 20px;">
+    <h2>Sócios</h2>
+    <table class="table" border="1" cellpadding="5">
+        <tr>
+            <th>Nome</th>
+            <th>Porcentagem</th>
+            <th>Valor a Receber</th>
+        </tr>
+        {% for socio in socios %}
+        <tr>
+            <td>{{ socio.nome }}</td>
+            <td>{{ socio.porcentagem }}%</td>
+            <td>R$ {{ socio.valor }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="module">
+    <h2>Comparativo Trimestral</h2>
+    <canvas id="graficoTrimestral" width="800" height="400"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('graficoTrimestral').getContext('2d');
+const grafico = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: {{ meses|safe }},
+        datasets: [
+            {
+                label: 'Entradas',
+                data: {{ entradas_mensal|safe }},
+                backgroundColor: 'rgba(54, 162, 235, 0.7)'
+            },
+            {
+                label: 'Saídas',
+                data: {{ saidas_mensal|safe }},
+                backgroundColor: 'rgba(255, 99, 132, 0.7)'
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { position: 'top' },
+            title: { display: true, text: 'Entradas x Saídas (Últimos 3 meses)' }
+        },
+        scales: {
+            y: { beginAtZero: true }
+        }
+    }
+});
+</script>
+{% endblock %}

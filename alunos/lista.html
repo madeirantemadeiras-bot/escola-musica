@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 style="margin-bottom:30px;">
+    Alunos Cadastrados
+</h1>
+
+
+<div style="
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 2px 10px rgba(0,0,0,0.05);
+overflow:auto;
+">
+
+<table style="
+width:100%;
+border-collapse:collapse;
+">
+
+    <thead>
+
+        <tr style="
+        background:#1e293b;
+        color:white;
+        ">
+
+            <th style="padding:15px;">Nome</th>
+
+            <th>Instrumento</th>
+
+            <th>Professor</th>
+
+            <th>Dia</th>
+
+            <th>Horário</th>
+
+            <th>Status</th>
+
+            <th>Mensalidade</th>
+
+        </tr>
+
+    </thead>
+
+
+    <tbody>
+
+        {% for aluno in alunos %}
+
+        <tr style="border-bottom:1px solid #ddd;">
+
+            <td style="padding:15px;">
+                {{ aluno.nome }}
+            </td>
+
+            <td>{{ aluno.instrumento }}</td>
+
+            <td>{{ aluno.professor }}</td>
+
+            <td>{{ aluno.dia_aula }}</td>
+
+            <td>{{ aluno.horario_aula }}</td>
+
+            <td>{{ aluno.status_pagamento }}</td>
+
+            <td>
+                R$ {{ aluno.valor_mensalidade }}
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+
+<div style="
+margin-bottom:30px;
+padding:25px;
+background:#417690;
+border-radius:12px;
+">
+
+    <h1 style="color:white; margin-bottom:15px;">
+        🎵 Dashboard Financeiro
+    </h1>
+
+    <a href="/dashboard/"
+       style="
+       background:white;
+       color:#417690;
+       padding:12px 20px;
+       border-radius:8px;
+       text-decoration:none;
+       font-weight:bold;
+       display:inline-block;
+       ">
+
+        Acessar Dashboard
+
+    </a>
+
+</div>
+
+{{ block.super }}
+
+{% endblock %}

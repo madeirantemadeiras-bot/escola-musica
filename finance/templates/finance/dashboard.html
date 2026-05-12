@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Financeiro</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Dashboard Financeiro da Escola</h1>
+
+    <h2>Resumo Atual</h2>
+    <p>Entradas: R$ {{ entradas }}</p>
+    <p>Saídas: R$ {{ saidas }}</p>
+    <p>Lucro Líquido: R$ {{ lucro }}</p>
+    <p>Caixa Escola (30%): R$ {{ caixa_escola }}</p>
+
+    <h2>Sócios</h2>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Nome</th>
+            <th>Porcentagem</th>
+            <th>Valor a Receber</th>
+        </tr>
+        {% for socio in socios %}
+        <tr>
+            <td>{{ socio.nome }}</td>
+            <td>{{ socio.porcentagem }}%</td>
+            <td>R$ {{ socio.valor }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Comparativo Trimestral (Entradas x Saídas)</h2>
+    <canvas id="graficoTrimestral" width="800" height="400"></canvas>
+
+    <script>
+        const ctx = document.getElementById('graficoTrimestral').getContext('2d');
+        const grafico = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: {{ meses|safe }},
+                datasets: [
+                    {
+                        label: 'Entradas',
+                        data: {{ entradas_mensal|safe }},
+                        backgroundColor: 'rgba(54, 162, 235, 0.7)'
+                    },
+                    {
+                        label: 'Saídas',
+                        data: {{ saidas_mensal|safe }},
+                        backgroundColor: 'rgba(255, 99, 132, 0.7)'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'top' },
+                    title: { display: true, text: 'Comparativo Trimestral' }
+                },
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

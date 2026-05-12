@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Entradas</h3>
+        <p>R$ {{ entradas }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Saídas</h3>
+        <p>R$ {{ saidas }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Lucro</h3>
+        <p>R$ {{ lucro }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Caixa Escola</h3>
+        <p>R$ {{ caixa_escola }}</p>
+    </div>
+
+</div>
+
+
+<!-- BOTÕES DO SISTEMA -->
+<div style="margin-bottom:30px;">
+
+    <h2 style="margin-bottom:20px;">
+        Menu Principal
+    </h2>
+
+    <div style="
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+        gap:20px;
+    ">
+
+        <a href="/admin/alunos/aluno/"
+           style="
+           background:white;
+           padding:30px;
+           border-radius:12px;
+           text-decoration:none;
+           color:#111;
+           box-shadow:0 2px 10px rgba(0,0,0,0.05);
+           ">
+
+            <h3>🎓 Alunos</h3>
+            <p>Gerenciar alunos cadastrados</p>
+
+        </a>
+
+
+        <a href="/admin/finance/mensalidade/"
+           style="
+           background:white;
+           padding:30px;
+           border-radius:12px;
+           text-decoration:none;
+           color:#111;
+           box-shadow:0 2px 10px rgba(0,0,0,0.05);
+           ">
+
+            <h3>💰 Mensalidades</h3>
+            <p>Controle financeiro</p>
+
+        </a>
+
+
+        <a href="/admin/finance/movimentacaocaixa/"
+           style="
+           background:white;
+           padding:30px;
+           border-radius:12px;
+           text-decoration:none;
+           color:#111;
+           box-shadow:0 2px 10px rgba(0,0,0,0.05);
+           ">
+
+            <h3>🏦 Caixa</h3>
+            <p>Entradas e saídas</p>
+
+        </a>
+
+
+        <a href="/admin/auth/user/"
+           style="
+           background:white;
+           padding:30px;
+           border-radius:12px;
+           text-decoration:none;
+           color:#111;
+           box-shadow:0 2px 10px rgba(0,0,0,0.05);
+           ">
+
+            <h3>👤 Usuários</h3>
+            <p>Gerenciar acessos</p>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- GRÁFICO -->
+<div class="chart-container">
+
+    <h2 style="margin-bottom:20px;">
+        Resumo Financeiro
+    </h2>
+
+    <canvas id="financeChart"></canvas>
+
+</div>
+
+
+<script>
+
+const ctx = document.getElementById('financeChart');
+
+new Chart(ctx, {
+    type: 'bar',
+
+    data: {
+        labels: ['Entradas', 'Saídas'],
+
+        datasets: [{
+            label: 'Financeiro',
+
+            data: [
+                {{ entradas }},
+                {{ saidas }}
+            ]
+        }]
+    },
+
+    options: {
+        responsive: true
+    }
+});
+
+</script>
+
+{% endblock %}
